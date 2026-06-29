@@ -1,0 +1,24 @@
+[Unit]
+Description=Web Search MCP server (FastMCP, HTTP transport)
+After=network-online.target searxng.service
+Wants=network-online.target
+# If SearXNG runs as a systemd unit on the same host, require it:
+Requires=searxng.service
+
+[Service]
+Type=simple
+# Adjust user and path to match your deployment.
+User=mcp
+WorkingDirectory=/opt/web-search-mcp
+Environment=MCP_TRANSPORT=http
+Environment=MCP_HOST=127.0.0.1
+Environment=MCP_PORT=8000
+Environment=MCP_PATH=/mcp
+Environment=SEARXNG_URL=http://127.0.0.1:8080
+# `uv` must be on PATH for this user; use an absolute path if needed.
+ExecStart=/usr/bin/env uv run server.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

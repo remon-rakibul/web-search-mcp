@@ -1,0 +1,17 @@
+# Minimal SearXNG override. Merged on top of the image's default settings.
+# The key part is enabling the JSON output format so the MCP server can query it.
+use_default_settings: true
+
+server:
+  # Change this to your own random value (e.g. `openssl rand -hex 32`).
+  secret_key: "4ead409bb4c88be6e7e8c232a0877b8d8c39e10427271edbded60cd2f386b7ec"
+  bind_address: "127.0.0.1"
+  port: 8080
+  limiter: false
+  image_proxy: true
+
+search:
+  # `json` here is what makes the /search?format=json API work.
+  formats:
+    - html
+    - json

@@ -1,0 +1,16 @@
+[Unit]
+Description=SearXNG metasearch (native, JSON API enabled)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=searxng
+WorkingDirectory=/opt/web-search-mcp/.searxng-src
+Environment=SEARXNG_SETTINGS_PATH=/opt/web-search-mcp/searxng/settings.yml
+ExecStart=/opt/web-search-mcp/.searxng-src/venv/bin/python -m searx.webapp
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

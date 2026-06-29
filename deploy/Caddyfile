@@ -1,0 +1,14 @@
+# Caddy reverse proxy with automatic HTTPS for the MCP HTTP endpoint.
+# Replace mcp.example.com with your domain (DNS must point at this server).
+#
+#   sudo caddy run --config /opt/web-search-mcp/deploy/Caddyfile
+# or install the file at /etc/caddy/Caddyfile and `systemctl enable --now caddy`.
+
+mcp.example.com {
+	# Protect the endpoint with a bearer token. Generate a strong token and give
+	# it to your MCP clients. Without this, anyone who finds the URL can search.
+	@noauth not header Authorization "Bearer REPLACE_WITH_A_LONG_RANDOM_TOKEN"
+	respond @noauth "Unauthorized" 401
+
+	reverse_proxy 127.0.0.1:8000
+}
